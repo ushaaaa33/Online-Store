@@ -310,7 +310,8 @@ def khalti_payment(request, order_id):
             timeout=10,
         )
 
-        print(response.text)
+        # print(response.text)
+        
         response.raise_for_status()
         data = response.json()
     except requests.RequestException as e:
