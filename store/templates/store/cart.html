@@ -122,7 +122,7 @@
                         <span>{{ item.product.name }}</span>
                     </div>
                 </td>
-                <td>${{ item.product.price }}</td>
+                <td>Rs {{ item.product.price }}</td>
                 <td>
                     <form method="POST" action="{% url 'store:update_cart' item.id %}">
                         {% csrf_token %}
@@ -130,7 +130,7 @@
                         <button type="submit" class="btn btn-sm btn-add">Update</button>
                     </form>
                 </td>
-                <td>${{ item.get_total_price }}</td>
+                <td>Rs {{ item.get_total_price }}</td>
                 <td>
                     <form method="POST" action="{% url 'store:remove_from_cart' item.id %}">
                         {% csrf_token %}
@@ -145,7 +145,7 @@
     <!-- CART SUMMARY -->
     <div class="cart-summary mt-4">
         <h4>Cart Summary</h4>
-        <p>Total: <strong>${{ cart_total|floatformat:2 }}</strong></p>
+        <p>Total: <strong>Rs {{ cart_total|floatformat:2 }}</strong></p>
         <a href="{% url 'store:place_order' %}" class="btn-checkout">Proceed to Checkout</a>
     </div>
 
